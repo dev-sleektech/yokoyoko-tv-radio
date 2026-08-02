@@ -203,6 +203,32 @@ export const breakingNews = {
   ], // TODO: placeholder headlines — wire up to a real CapeTalk feed when available
 };
 
+export const foundation = {
+  name: "YokoYoko TV Foundation",
+  tagline: "REAL PEOPLE. REAL STORIES. REAL IMPACT.",
+  mission:
+    "The YokoYoko TV Foundation exists to turn the stories we broadcast into direct support for the communities they come from — funding education, emergency relief, and grassroots initiatives across Cape Town and beyond.",
+  donateEnabled: false, // TODO: set to true and add donateUrl once a payment processor (e.g. PayFast, PayPal) is connected
+  donateUrl: "",
+  causes: [
+    {
+      title: "Education & Youth",
+      description:
+        "Scholarships, mentorship, and media-literacy programs for young people in underserved communities.",
+    },
+    {
+      title: "Emergency Relief",
+      description:
+        "Rapid-response support for families affected by fires, flooding, and other local emergencies we cover on air.",
+    },
+    {
+      title: "Community Media",
+      description:
+        "Equipment and training grants to help grassroots reporters and creators tell their own stories.",
+    },
+  ],
+};
+
 export const announcements: string[] = [
   "New episode of \"Talk of the Town\" drops every Monday at 9 AM.",
   "The YokoYoko mobile app is currently in development — stay tuned!",

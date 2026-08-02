@@ -11,6 +11,7 @@ const links = [
   { href: "/podcasts", label: "Podcasts" },
   { href: "/news", label: "News" },
   { href: "/advertise", label: "Advertise" },
+  { href: "/foundation", label: "Foundation" },
   { href: "/contact", label: "Contact" },
 ];
 

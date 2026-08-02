@@ -29,6 +29,7 @@ export default function Footer() {
             <li><Link href="/podcasts" className="hover:text-foreground">Podcast Episodes</Link></li>
             <li><Link href="/news" className="hover:text-foreground">News & Blog</Link></li>
             <li><Link href="/advertise" className="hover:text-foreground">Advertise With Us</Link></li>
+            <li><Link href="/foundation" className="hover:text-foreground">YokoYoko TV Foundation</Link></li>
           </ul>
         </div>
 
