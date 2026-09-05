@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { site } from "@/lib/data";
 
 type Status =
   | { state: "checking" }
@@ -10,15 +9,19 @@ type Status =
   | { state: "offline" }
   | { state: "unknown" };
 
-export default function YouTubeLive() {
-  const { youtubeChannelId, youtube } = site.social;
-  const [status, setStatus] = useState<Status>({ state: "checking" });
+export default function YouTubeLive({
+  youtubeChannelId,
+  youtube,
+  siteName,
+}: {
+  youtubeChannelId: string;
+  youtube: string;
+  siteName: string;
+}) {
+  const [status, setStatus] = useState<Status>(() => (youtubeChannelId ? { state: "checking" } : { state: "unknown" }));
 
   useEffect(() => {
-    if (!youtubeChannelId) {
-      setStatus({ state: "unknown" });
-      return;
-    }
+    if (!youtubeChannelId) return;
 
     let cancelled = false;
 
@@ -42,7 +45,7 @@ export default function YouTubeLive() {
   }, [youtubeChannelId]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-black">
+    <div className="overflow-hidden rounded-2xl border border-border bg-[#111114]">
       <div className="aspect-video w-full">
         {status.state === "checking" && (
           <div className="flex h-full w-full animate-pulse items-center justify-center">
@@ -53,7 +56,7 @@ export default function YouTubeLive() {
         {status.state === "live" && (
           <iframe
             src={`https://www.youtube.com/embed/${status.videoId}?autoplay=1`}
-            title={`${site.name} — Live on YouTube`}
+            title={`${siteName} — Live on YouTube`}
             className="h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -67,12 +70,9 @@ export default function YouTubeLive() {
                 <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2 14.5v-9l7 4.5-7 4.5Z" />
               </svg>
             </span>
-            <p className="text-sm font-semibold text-white/80">
-              We&apos;re offline right now
-            </p>
+            <p className="text-sm font-semibold text-white/80">We&apos;re offline right now</p>
             <p className="max-w-xs text-xs text-white/40">
-              Check the program schedule to see when we go live next, or
-              catch up on our latest videos on YouTube.
+              Check the program schedule to see when we go live next, or catch up on our latest videos on YouTube.
             </p>
             <div className="mt-1 flex gap-2">
               <Link

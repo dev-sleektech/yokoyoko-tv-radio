@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import AnnouncementBar from "@/components/AnnouncementBar";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import BreakingNewsTicker from "@/components/BreakingNewsTicker";
-import { site } from "@/lib/data";
+import { SITE_NAME, SITE_DESCRIPTION } from "@/lib/constants";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,12 +13,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — Live Radio, TV & Podcasts`,
-    template: `%s | ${site.name}`,
+    default: `${SITE_NAME} — Live Radio, TV & Podcasts`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: site.description,
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -34,16 +36,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col pb-9">
-        <AnnouncementBar />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppButton />
-        <BreakingNewsTicker />
-      </body>
+      <body className="min-h-full bg-background text-foreground">{children}</body>
     </html>
   );
 }

@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { Fragment } from "react";
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import { AdPlacement } from "@/lib/generated/prisma/client";
+import AdSlot from "@/components/AdSlot";
+import { formatDate } from "@/lib/format";
+
+export const metadata: Metadata = {
+  title: "News & Blog",
+  description: "Station news, updates, and stories from YokoYoko TV & Radio.",
+};
+
+export default async function NewsPage() {
+  const posts = await prisma.newsPost.findMany({
+    where: { published: true, publishedAt: { lte: new Date() } },
+    orderBy: { publishedAt: "desc" },
+  });
+
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-14">
+      <h1 className="font-serif text-4xl italic sm:text-5xl">News &amp; Blog</h1>
+
+      {posts.length === 0 ? (
+        <p className="mt-10 text-sm text-foreground/55">No posts published yet — check back soon.</p>
+      ) : (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {posts.map((post, i) => (
+            <Fragment key={post.id}>
+              <Link
+                href={`/news/${post.slug}`}
+                className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-brand"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wide text-foreground/45">
+                  {post.category} · {post.publishedAt ? formatDate(post.publishedAt) : ""}
+                </p>
+                <h2 className="mt-2 text-lg font-semibold leading-snug">{post.title}</h2>
+                <p className="mt-2 text-sm text-foreground/60">{post.excerpt}</p>
+                <span className="mt-4 inline-block text-sm font-semibold text-brand">Read more →</span>
+              </Link>
+              {i === 1 && <AdSlot placement={AdPlacement.NEWS_INLINE} />}
+            </Fragment>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

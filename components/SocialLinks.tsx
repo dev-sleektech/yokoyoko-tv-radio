@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { site } from "@/lib/data";
 
 const icons: Record<string, ReactNode> = {
   youtube: (
@@ -16,13 +15,23 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-export default function SocialLinks() {
+export default function SocialLinks({
+  youtube,
+  instagram,
+  x,
+  facebook,
+}: {
+  youtube: string;
+  instagram: string;
+  x: string;
+  facebook: string;
+}) {
   const entries = [
-    { key: "youtube", href: site.social.youtube, label: "YouTube" },
-    { key: "instagram", href: site.social.instagram, label: "Instagram" },
-    { key: "x", href: site.social.x, label: "X (Twitter)" },
-    { key: "facebook", href: site.social.facebook, label: "Facebook" },
-  ];
+    { key: "youtube", href: youtube, label: "YouTube" },
+    { key: "instagram", href: instagram, label: "Instagram" },
+    { key: "x", href: x, label: "X (Twitter)" },
+    { key: "facebook", href: facebook, label: "Facebook" },
+  ].filter((entry) => entry.href);
 
   return (
     <div className="flex items-center gap-3">
@@ -33,7 +42,7 @@ export default function SocialLinks() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={entry.label}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-brand hover:text-brand"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/65 transition-colors hover:border-brand hover:text-brand"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             {icons[entry.key]}

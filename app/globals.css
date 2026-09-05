@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0f;
-  --foreground: #f5f5f7;
-  --surface: #14141c;
-  --surface-2: #1c1c27;
-  --border: #2a2a38;
-  --brand: #f5a623;
-  --brand-2: #ff5d73;
-  --live: #ef4444;
+  --background: #fafaf8;
+  --foreground: #111114;
+  --surface: #ffffff;
+  --surface-2: #f2f1ec;
+  --border: #e4e2db;
+  --brand: #e31e24;
+  --live: #e31e24;
 }
 
 @theme inline {
@@ -18,10 +17,10 @@
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
   --color-brand: var(--brand);
-  --color-brand-2: var(--brand-2);
   --color-live: var(--live);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
 }
 
 body {
@@ -30,15 +29,20 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-.brand-gradient-text {
-  background-image: linear-gradient(90deg, var(--brand), var(--brand-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Selection, caret, focus ring, and scrollbar are drawn by the browser by
+   default — theme them from the palette instead of leaving OS defaults. */
+::selection {
+  background: var(--brand);
+  color: #fff;
 }
 
-.brand-gradient-bg {
-  background-image: linear-gradient(90deg, var(--brand), var(--brand-2));
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: var(--border) transparent;
 }
 
 @keyframes marquee {
@@ -51,5 +55,11 @@ body {
 }
 
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  animation: marquee 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation-duration: 120s;
+  }
 }

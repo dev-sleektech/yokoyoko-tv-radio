@@ -36,7 +36,7 @@ export default function StoreBadges({
         <span
           key={badge.key}
           aria-disabled="true"
-          className={`flex cursor-not-allowed items-center gap-2.5 rounded-xl border border-border bg-black ${padding} text-white/50`}
+          className={`flex cursor-not-allowed items-center gap-2.5 rounded-xl border border-black/10 bg-[#111114] ${padding} text-white/50`}
           title="Coming soon"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
