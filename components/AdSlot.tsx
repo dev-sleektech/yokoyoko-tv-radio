@@ -3,6 +3,8 @@ import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { AdPlacement } from "@/lib/generated/prisma/client";
 
+const ABOVE_FOLD_PLACEMENTS: AdPlacement[] = [AdPlacement.HOME_HERO, AdPlacement.HOME_SIDEBAR];
+
 export default async function AdSlot({ placement, className = "" }: { placement: AdPlacement; className?: string }) {
   const now = new Date();
   const [ad] = await prisma.advert.findMany({
@@ -31,6 +33,7 @@ export default async function AdSlot({ placement, className = "" }: { placement:
           alt={ad.advertiser}
           fill
           sizes="(min-width: 1024px) 33vw, 100vw"
+          priority={ABOVE_FOLD_PLACEMENTS.includes(placement)}
           className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>
