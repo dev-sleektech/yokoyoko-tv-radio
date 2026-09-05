@@ -2,7 +2,7 @@ import { PrismaClient } from "./generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 // App runtime traffic uses the pooled connection (DATABASE_URL). Migrations use
-// the direct connection instead — see prisma.config.ts.
+// the direct connection instead, see prisma.config.ts.
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function createClient() {

@@ -55,6 +55,9 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
         <Field label="Advertise Email" htmlFor="advertiseEmail">
           <input id="advertiseEmail" name="advertiseEmail" defaultValue={settings.advertiseEmail} className={inputClass} />
         </Field>
+        <Field label="Donations Email" htmlFor="donationsEmail" hint="Used on the Foundation page's inquiry links.">
+          <input id="donationsEmail" name="donationsEmail" defaultValue={settings.donationsEmail} className={inputClass} />
+        </Field>
         <Field label="Phone" htmlFor="contactPhone">
           <input id="contactPhone" name="contactPhone" defaultValue={settings.contactPhone} className={inputClass} />
         </Field>

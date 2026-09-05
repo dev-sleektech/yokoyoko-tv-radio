@@ -27,7 +27,7 @@ export default async function AdSlot({ placement, className = "" }: { placement:
       rel="noopener sponsored"
       className={`group block overflow-hidden rounded-2xl border border-border bg-surface transition-shadow hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.15)] ${className}`}
     >
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2">
+      <div className="relative aspect-video w-full overflow-hidden bg-surface-2">
         <Image
           src={ad.imageUrl}
           alt={ad.advertiser}

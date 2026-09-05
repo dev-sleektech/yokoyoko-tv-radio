@@ -50,7 +50,7 @@ export default async function Home() {
             </Link>
           </div>
           {todaysSlots.length === 0 ? (
-            <p className="text-sm text-foreground/55">Nothing scheduled today — check the full schedule for the week ahead.</p>
+            <p className="text-sm text-foreground/55">Nothing scheduled today. Check the full schedule for the week ahead.</p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-3">
               {todaysSlots.map((slot) => (

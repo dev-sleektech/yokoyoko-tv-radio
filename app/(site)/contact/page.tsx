@@ -87,7 +87,7 @@ export default async function ContactPage() {
             Send Message
           </button>
           <p className="text-xs text-foreground/45">
-            This form is a placeholder — connect it to an email service or API route to make it functional.
+            This form is a placeholder. Connect it to an email service or API route to make it functional.
           </p>
         </form>
       </div>

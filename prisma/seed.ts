@@ -66,7 +66,7 @@ const schedule: { day: Weekday; slots: { time: string; show: string; host: strin
 const podcasts = [
   {
     slug: "ep-24-the-future-of-radio",
-    title: "Ep. 24 — The Future of Radio in a Streaming World",
+    title: "Ep. 24: The Future of Radio in a Streaming World",
     summary: "We sit down with industry veterans to talk about how radio is evolving alongside podcasts and streaming platforms.",
     date: "2026-07-28",
     durationMin: 42,
@@ -74,7 +74,7 @@ const podcasts = [
   },
   {
     slug: "ep-23-city-hustlers",
-    title: "Ep. 23 — City Hustlers: Building a Business from Scratch",
+    title: "Ep. 23: City Hustlers: Building a Business from Scratch",
     summary: "Three local entrepreneurs share the highs and lows of building a business in today's economy.",
     date: "2026-07-21",
     durationMin: 51,
@@ -82,7 +82,7 @@ const podcasts = [
   },
   {
     slug: "ep-22-music-that-shaped-us",
-    title: "Ep. 22 — The Music That Shaped Us",
+    title: "Ep. 22: The Music That Shaped Us",
     summary: "Our hosts revisit the songs and albums that defined a generation, one decade at a time.",
     date: "2026-07-14",
     durationMin: 38,
@@ -90,7 +90,7 @@ const podcasts = [
   },
   {
     slug: "ep-21-late-night-conversations",
-    title: "Ep. 21 — Late Night Conversations: Mental Health Check-In",
+    title: "Ep. 21: Late Night Conversations: Mental Health Check-In",
     summary: "An honest, unscripted conversation about mental health, burnout, and finding balance.",
     date: "2026-07-07",
     durationMin: 47,
@@ -98,7 +98,7 @@ const podcasts = [
   },
   {
     slug: "ep-20-sports-weekly-recap",
-    title: "Ep. 20 — Sports Weekly Recap",
+    title: "Ep. 20: Sports Weekly Recap",
     summary: "A rundown of the week's biggest sporting moments, plus predictions for the weekend fixtures.",
     date: "2026-06-30",
     durationMin: 35,
@@ -106,7 +106,7 @@ const podcasts = [
   },
   {
     slug: "ep-19-behind-the-mic",
-    title: "Ep. 19 — Behind the Mic: A Day in the Life of a Radio Host",
+    title: "Ep. 19: Behind the Mic: A Day in the Life of a Radio Host",
     summary: "Ever wondered what really happens before a show goes live? We go behind the scenes.",
     date: "2026-06-23",
     durationMin: 40,
@@ -132,7 +132,7 @@ const news = [
   {
     slug: "yokoyoko-mobile-app-coming-soon",
     title: "The YokoYoko App Is Coming to Android and iOS",
-    excerpt: "Live radio, podcasts, and schedules — right in your pocket. Here's what to expect when the app launches.",
+    excerpt: "Live radio, podcasts, and schedules, right in your pocket. Here's what to expect when the app launches.",
     date: "2026-07-10",
     category: "Announcements",
   },
@@ -230,16 +230,17 @@ async function main() {
       // TODO (admin): replace with the real X/Facebook URLs in /admin/settings.
       x: "https://x.com/yokoyoko",
       facebook: "https://facebook.com/yokoyoko",
-      contactEmail: "news@Yokoyoko.tv",
-      advertiseEmail: "adverts@Yokoyoko.tv",
+      contactEmail: "info@yokoyoko.tv",
+      advertiseEmail: "adverts@yokoyoko.tv",
+      donationsEmail: "donations@yokoyoko.tv",
       contactPhone: "+27 (0) 67 4820 580",
       whatsapp: "27674820580",
       address: "Cape Town, South Africa",
       foundationMission:
-        "The YokoYoko TV Foundation exists to turn the stories we broadcast into direct support for the communities they come from — funding education, emergency relief, and grassroots initiatives across Cape Town and beyond.",
+        "The YokoYoko TV Foundation exists to turn the stories we broadcast into direct support for the communities they come from, funding education, emergency relief, and grassroots initiatives across Cape Town and beyond.",
       foundationTagline: "REAL PEOPLE. REAL STORIES. REAL IMPACT.",
       donateEnabled: false,
-      announcementText: "The YokoYoko mobile app is currently in development — stay tuned!",
+      announcementText: "The YokoYoko mobile app is currently in development. Stay tuned!",
     },
   });
 

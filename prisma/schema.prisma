@@ -116,6 +116,7 @@ model SiteSettings {
   facebook              String
   contactEmail          String
   advertiseEmail        String
+  donationsEmail        String   @default("")
   contactPhone          String
   whatsapp              String
   address               String

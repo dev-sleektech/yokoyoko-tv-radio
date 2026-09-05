@@ -4,11 +4,11 @@ import ImageUploader from "@/components/admin/ImageUploader";
 import type { Advert } from "@/lib/generated/prisma/client";
 
 const PLACEMENT_OPTIONS: { value: string; label: string }[] = [
-  { value: "HOME_HERO", label: "Home — Hero" },
-  { value: "HOME_SIDEBAR", label: "Home — Sidebar" },
-  { value: "NEWS_INLINE", label: "News — Inline" },
-  { value: "PODCASTS_INLINE", label: "Podcasts — Inline" },
-  { value: "SCHEDULE_SIDEBAR", label: "Schedule — Sidebar" },
+  { value: "HOME_HERO", label: "Home: Hero" },
+  { value: "HOME_SIDEBAR", label: "Home: Sidebar" },
+  { value: "NEWS_INLINE", label: "News: Inline" },
+  { value: "PODCASTS_INLINE", label: "Podcasts: Inline" },
+  { value: "SCHEDULE_SIDEBAR", label: "Schedule: Sidebar" },
 ];
 
 function toDateInput(date?: Date | string | null) {

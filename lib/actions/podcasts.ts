@@ -26,7 +26,7 @@ function readPodcastForm(formData: FormData) {
 
 function duplicateSlugError(error: unknown): FormActionState {
   if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-    return { error: "That slug is already in use — pick a different one." };
+    return { error: "That slug is already in use. Pick a different one." };
   }
   throw error;
 }

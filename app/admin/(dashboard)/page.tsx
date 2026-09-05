@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
+import { ADMIN_SECTIONS } from "@/components/admin/nav-config";
 
 export default async function AdminDashboardPage() {
   const [activeAdverts, publishedNews, publishedPodcasts, scheduleSlots, causes] = await Promise.all([
@@ -10,6 +11,8 @@ export default async function AdminDashboardPage() {
     prisma.scheduleSlot.count(),
     prisma.foundationCause.count(),
   ]);
+
+  const bySection = Object.fromEntries(ADMIN_SECTIONS.map((s) => [s.href, s]));
 
   const cards = [
     { label: "Active Adverts", value: activeAdverts, href: "/admin/adverts" },
@@ -23,16 +26,22 @@ export default async function AdminDashboardPage() {
     <div>
       <AdminPageHeader title="Dashboard" description="An overview of what's live on the site." />
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {cards.map((card) => (
-          <Link
-            key={card.href}
-            href={card.href}
-            className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:bg-surface-2"
-          >
-            <p className="text-3xl font-semibold">{card.value}</p>
-            <p className="mt-1 text-sm text-foreground/60">{card.label}</p>
-          </Link>
-        ))}
+        {cards.map((card) => {
+          const section = bySection[card.href];
+          return (
+            <Link
+              key={card.href}
+              href={card.href}
+              className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:bg-surface-2"
+            >
+              <span className={`flex h-9 w-9 items-center justify-center rounded-full ${section.badgeClass}`}>
+                {section.icon}
+              </span>
+              <p className="mt-4 text-3xl font-semibold">{card.value}</p>
+              <p className="mt-1 text-sm text-foreground/60">{card.label}</p>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

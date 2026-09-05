@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { AdPlacement } from "@/lib/generated/prisma/client";
@@ -34,6 +35,12 @@ export default async function NewsPostPage({ params }: { params: Params }) {
       </p>
       <h1 className="mt-2 text-3xl font-extrabold leading-tight">{post.title}</h1>
       <p className="mt-6 text-lg text-foreground/65">{post.excerpt}</p>
+
+      {post.coverImageUrl && (
+        <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-2xl bg-surface-2">
+          <Image src={post.coverImageUrl} alt="" fill sizes="768px" className="object-cover" priority />
+        </div>
+      )}
 
       <div className="mt-8 space-y-4 text-foreground/80">
         {paragraphs.map((p, i) => (

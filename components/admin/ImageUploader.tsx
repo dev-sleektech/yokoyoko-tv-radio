@@ -12,7 +12,7 @@ type Props = {
 
 /**
  * Uploads a file to Vercel Blob and reports the resulting URL through a hidden
- * form field named `name` — the parent <form> just reads it like any other
+ * form field named `name`, the parent <form> just reads it like any other
  * input. Always keeps a manual "paste a URL instead" fallback, in case Blob
  * isn't configured or the admin already has a hosted file elsewhere.
  */

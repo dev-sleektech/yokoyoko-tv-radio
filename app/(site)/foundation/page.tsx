@@ -45,7 +45,7 @@ export default async function FoundationPage() {
             )}
             <p className="text-xs text-foreground/45">
               Online donations are launching soon. Want to support us now?{" "}
-              <a href={`mailto:${settings.contactEmail}?subject=Foundation Inquiry`} className="font-semibold text-brand hover:underline">
+              <a href={`mailto:${settings.donationsEmail}?subject=Foundation Inquiry`} className="font-semibold text-brand hover:underline">
                 Get in touch
               </a>
               .
@@ -75,7 +75,7 @@ export default async function FoundationPage() {
             Whether you represent an organization looking to partner, or you simply want to volunteer your time, we&apos;d love to hear from you.
           </p>
           <a
-            href={`mailto:${settings.contactEmail}?subject=Foundation Partnership`}
+            href={`mailto:${settings.donationsEmail}?subject=Foundation Partnership`}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand hover:text-brand"
           >
             Contact the Foundation

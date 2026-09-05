@@ -30,6 +30,7 @@ export async function saveFoundationSettings(formData: FormData) {
       facebook: "",
       contactEmail: "",
       advertiseEmail: "",
+      donationsEmail: "",
       contactPhone: "",
       whatsapp: "",
       address: "",

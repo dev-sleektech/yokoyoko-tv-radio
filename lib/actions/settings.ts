@@ -24,6 +24,7 @@ export async function saveGeneralSettings(formData: FormData) {
     facebook: str("facebook"),
     contactEmail: str("contactEmail"),
     advertiseEmail: str("advertiseEmail"),
+    donationsEmail: str("donationsEmail"),
     contactPhone: str("contactPhone"),
     whatsapp: str("whatsapp"),
     address: str("address"),

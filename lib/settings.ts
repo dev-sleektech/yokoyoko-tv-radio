@@ -4,7 +4,7 @@ import { SETTINGS_ID } from "@/lib/constants";
 import type { SiteSettings } from "@/lib/generated/prisma/client";
 
 // Used only if the SiteSettings row hasn't been created yet (e.g. before the
-// first `npm run db:seed`) — never written back to the database implicitly, so
+// first `npm run db:seed`). Never written back to the database implicitly, so
 // an admin always sees exactly what's stored, not a silently-injected default.
 const DEFAULT_SETTINGS: Omit<SiteSettings, "id" | "createdAt" | "updatedAt"> = {
   liveStreamUrl: "",
@@ -17,6 +17,7 @@ const DEFAULT_SETTINGS: Omit<SiteSettings, "id" | "createdAt" | "updatedAt"> = {
   facebook: "",
   contactEmail: "",
   advertiseEmail: "",
+  donationsEmail: "",
   contactPhone: "",
   whatsapp: "",
   address: "",

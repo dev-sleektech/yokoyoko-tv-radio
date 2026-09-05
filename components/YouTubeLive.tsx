@@ -56,7 +56,7 @@ export default function YouTubeLive({
         {status.state === "live" && (
           <iframe
             src={`https://www.youtube.com/embed/${status.videoId}?autoplay=1`}
-            title={`${siteName} — Live on YouTube`}
+            title={`${siteName}: Live on YouTube`}
             className="h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen

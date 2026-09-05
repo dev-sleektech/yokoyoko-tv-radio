@@ -3,16 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE_NAME, verifySession } from "@/lib/admin-session";
 import LogoutButton from "@/components/admin/LogoutButton";
-
-const NAV_ITEMS = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/adverts", label: "Adverts" },
-  { href: "/admin/news", label: "News" },
-  { href: "/admin/podcasts", label: "Podcasts" },
-  { href: "/admin/schedule", label: "Schedule" },
-  { href: "/admin/foundation", label: "Foundation" },
-  { href: "/admin/settings", label: "Settings" },
-];
+import { ADMIN_SECTIONS } from "@/components/admin/nav-config";
 
 export default async function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
   // Defense-in-depth alongside middleware.ts, which only guards page navigation.
@@ -27,13 +18,14 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
             YokoYoko Admin
           </Link>
           <nav className="flex-1 space-y-1">
-            {NAV_ITEMS.map((item) => (
+            {ADMIN_SECTIONS.map((section) => (
               <Link
-                key={item.href}
-                href={item.href}
-                className="block rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-surface-2 hover:text-foreground"
+                key={section.href}
+                href={section.href}
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-surface-2 hover:text-foreground"
               >
-                {item.label}
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${section.dotClass}`} />
+                {section.label}
               </Link>
             ))}
           </nav>

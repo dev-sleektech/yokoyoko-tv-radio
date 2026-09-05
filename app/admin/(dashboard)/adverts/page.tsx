@@ -6,11 +6,11 @@ import DeleteButton from "@/components/admin/DeleteButton";
 import { deleteAdvert } from "@/lib/actions/adverts";
 
 const PLACEMENT_LABELS: Record<string, string> = {
-  HOME_HERO: "Home — Hero",
-  HOME_SIDEBAR: "Home — Sidebar",
-  NEWS_INLINE: "News — Inline",
-  PODCASTS_INLINE: "Podcasts — Inline",
-  SCHEDULE_SIDEBAR: "Schedule — Sidebar",
+  HOME_HERO: "Home: Hero",
+  HOME_SIDEBAR: "Home: Sidebar",
+  NEWS_INLINE: "News: Inline",
+  PODCASTS_INLINE: "Podcasts: Inline",
+  SCHEDULE_SIDEBAR: "Schedule: Sidebar",
 };
 
 export default async function AdvertsPage() {

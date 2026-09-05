@@ -1,4 +1,4 @@
-// Stateless, HMAC-signed admin session token — no DB row, no user table. Built
+// Stateless, HMAC-signed admin session token. No DB row, no user table. Built
 // entirely on the Web Crypto API so it works in both the Node runtime (API
 // routes, Server Actions) and the Edge runtime (middleware) without needing
 // `export const runtime = "nodejs"` anywhere.

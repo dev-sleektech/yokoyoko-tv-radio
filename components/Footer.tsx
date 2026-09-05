@@ -47,7 +47,7 @@ export default async function Footer() {
         <div>
           <h4 className="mb-3 text-sm font-semibold text-foreground/80">Download Our App</h4>
           <p className="mb-3 text-sm text-foreground/60">
-            Stream {SITE_SHORT_NAME} on the go — coming soon to Android and iOS.
+            Stream {SITE_SHORT_NAME} on the go, coming soon to Android and iOS.
           </p>
           <StoreBadges size="sm" align="start" />
         </div>

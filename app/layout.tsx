@@ -22,7 +22,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_NAME} — Live Radio, TV & Podcasts`,
+    default: `${SITE_NAME} | Live Radio, TV & Podcasts`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

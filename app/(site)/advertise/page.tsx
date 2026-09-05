@@ -39,7 +39,7 @@ const packages = [
 
 const reasons = [
   { title: "Engaged Local Audience", body: "Our listeners tune in daily for news, music, and community conversation." },
-  { title: "Multi-Platform Reach", body: "Radio, podcast, website, and social — your message travels across every channel we run." },
+  { title: "Multi-Platform Reach", body: "Radio, podcast, website, and social. Your message travels across every channel we run." },
   { title: "Flexible Packages", body: "From short spots to full campaign partnerships, we tailor advertising to your budget." },
 ];
 
@@ -99,7 +99,7 @@ export default async function AdvertisePage() {
             ))}
           </div>
           <p className="mt-6 text-center text-xs text-foreground/45">
-            Package details and pricing shown are placeholders — update with your real rate card.
+            Package details and pricing shown are placeholders. Update with your real rate card.
           </p>
         </div>
       </section>
