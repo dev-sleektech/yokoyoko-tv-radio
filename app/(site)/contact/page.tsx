@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getSiteSettings } from "@/lib/settings";
 import SocialLinks from "@/components/SocialLinks";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -75,21 +76,7 @@ export default async function ContactPage() {
           </div>
         </div>
 
-        <form className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6">
-          <h2 className="text-lg font-bold">Send a Message</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <input type="text" placeholder="Your name" className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-brand" />
-            <input type="email" placeholder="Your email" className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-brand" />
-          </div>
-          <input type="text" placeholder="Subject" className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-brand" />
-          <textarea placeholder="Your message" rows={5} className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-brand" />
-          <button type="button" className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90">
-            Send Message
-          </button>
-          <p className="text-xs text-foreground/45">
-            This form is a placeholder. Connect it to an email service or API route to make it functional.
-          </p>
-        </form>
+        <ContactForm contactEmail={settings.contactEmail} />
       </div>
     </div>
   );

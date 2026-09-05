@@ -2,15 +2,19 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import { ADMIN_SECTIONS } from "@/components/admin/nav-config";
+import { formatDate, formatUsd } from "@/lib/format";
 
 export default async function AdminDashboardPage() {
-  const [activeAdverts, publishedNews, publishedPodcasts, scheduleSlots, causes] = await Promise.all([
-    prisma.advert.count({ where: { active: true } }),
-    prisma.newsPost.count({ where: { published: true } }),
-    prisma.podcastEpisode.count({ where: { published: true } }),
-    prisma.scheduleSlot.count(),
-    prisma.foundationCause.count(),
-  ]);
+  const [activeAdverts, publishedNews, publishedPodcasts, scheduleSlots, causes, donationTotal, recentDonations] =
+    await Promise.all([
+      prisma.advert.count({ where: { active: true } }),
+      prisma.newsPost.count({ where: { published: true } }),
+      prisma.podcastEpisode.count({ where: { published: true } }),
+      prisma.scheduleSlot.count(),
+      prisma.foundationCause.count(),
+      prisma.donation.aggregate({ _sum: { amountCents: true } }),
+      prisma.donation.findMany({ orderBy: { donatedAt: "desc" }, take: 6 }),
+    ]);
 
   const bySection = Object.fromEntries(ADMIN_SECTIONS.map((s) => [s.href, s]));
 
@@ -20,6 +24,7 @@ export default async function AdminDashboardPage() {
     { label: "Published Podcasts", value: publishedPodcasts, href: "/admin/podcasts" },
     { label: "Schedule Slots", value: scheduleSlots, href: "/admin/schedule" },
     { label: "Foundation Causes", value: causes, href: "/admin/foundation" },
+    { label: "Total Raised", value: formatUsd(donationTotal._sum.amountCents ?? 0), href: "/admin/donations" },
   ];
 
   return (
@@ -42,6 +47,34 @@ export default async function AdminDashboardPage() {
             </Link>
           );
         })}
+      </div>
+
+      <div className="mt-8">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground/60">Recent Donation Activity</h2>
+          <Link href="/admin/donations" className="text-sm font-semibold text-brand hover:underline">
+            View all →
+          </Link>
+        </div>
+
+        {recentDonations.length === 0 ? (
+          <p className="text-sm text-foreground/55">No donations logged yet.</p>
+        ) : (
+          <div className="space-y-2">
+            {recentDonations.map((d) => (
+              <div key={d.id} className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{d.donorName}</p>
+                  <p className="text-xs text-foreground/55">
+                    {formatDate(d.donatedAt)}
+                    {d.location ? ` · ${d.location}` : ""}
+                  </p>
+                </div>
+                <span className="shrink-0 font-semibold text-teal-600">{formatUsd(d.amountCents)}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -24,6 +24,9 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
           <Image src="/mark.png" alt={SITE_SHORT_NAME} width={53} height={40} priority className="h-9 w-auto rounded-md" />
+          <span className="sm:hidden">
+            {SITE_SHORT_NAME} <span className="text-foreground/45">TV</span>
+          </span>
           <span className="hidden sm:inline">
             {SITE_SHORT_NAME}
             <span className="text-foreground/45"> TV & Radio</span>

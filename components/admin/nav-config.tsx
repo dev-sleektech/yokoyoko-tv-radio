@@ -87,6 +87,18 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     dotClass: "bg-rose-500",
   },
   {
+    href: "/admin/donations",
+    label: "Donations",
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v10M9.5 9.5c0-1.4 1.1-2.5 2.5-2.5s2.5.9 2.5 2c0 2-5 1.5-5 3.5 0 1.1 1.1 2 2.5 2s2.5-1.1 2.5-2.5" />
+      </svg>
+    ),
+    badgeClass: "bg-teal-500/15 text-teal-600",
+    dotClass: "bg-teal-500",
+  },
+  {
     href: "/admin/settings",
     label: "Settings",
     icon: (

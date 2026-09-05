@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
+import { flagBackdropStyle } from "@/lib/flag-backdrop";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -33,10 +35,12 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-5">
+    <div className="flex min-h-screen items-center justify-center bg-background px-5" style={flagBackdropStyle}>
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
-          <Image src="/mark.png" alt="YokoYoko TV & Radio" width={64} height={48} className="mb-4 rounded-md" />
+          <Link href="/">
+            <Image src="/mark.png" alt="YokoYoko TV & Radio" width={64} height={48} className="mb-4 rounded-md" />
+          </Link>
           <h1 className="text-xl font-semibold">Admin Sign In</h1>
           <p className="mt-1 text-sm text-foreground/60">Manage adverts, news, podcasts &amp; more.</p>
         </div>

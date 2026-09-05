@@ -100,6 +100,23 @@ model FoundationCause {
   updatedAt   DateTime @updatedAt
 }
 
+// Manual donor ledger for the Foundation. Not fed automatically from a payment
+// processor (the site only links out to a hosted PayPal donate page, see
+// SiteSettings.donateUrl) — an admin logs each donation here as it comes in.
+model Donation {
+  id          String   @id @default(cuid())
+  donorName   String
+  email       String?
+  location    String? // free-text "from where", e.g. "Cape Town, South Africa"
+  amountCents Int // USD cents, avoids float rounding on the running total
+  donatedAt   DateTime
+  note        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([donatedAt])
+}
+
 // Fixed-id singleton row (id is always SETTINGS_ID, see lib/settings.ts) holding
 // every operational value that used to be hardcoded/TODO in lib/data.ts. Brand
 // identity (name, tagline copy, description) stays a compile-time constant in
