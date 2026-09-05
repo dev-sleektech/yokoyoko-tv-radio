@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Where an advert creative can be placed. Kept as a closed enum (not a free-text
+// tag) because AdSlot's rendering logic branches on it.
+enum AdPlacement {
+  HOME_HERO // large slot on "/" directly below the hero section
+  HOME_SIDEBAR // slot in the hero's right column, stacked under the player/YouTube embed
+  NEWS_INLINE // inline within the "/news" grid, and below the article body on "/news/[slug]"
+  PODCASTS_INLINE // inline within the "/podcasts" grid
+  SCHEDULE_SIDEBAR // sidebar column next to the weekly grid on "/schedule"
+}
+
+model Advert {
+  id          String      @id @default(cuid())
+  advertiser  String
+  imageUrl    String
+  linkUrl     String
+  placement   AdPlacement
+  startDate   DateTime
+  endDate     DateTime
+  active      Boolean     @default(true)
+  clicks      Int         @default(0)
+  impressions Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([placement, active])
+}
+
+model NewsPost {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  title         String
+  excerpt       String
+  body          String    @db.Text // plain-text paragraphs, split on blank lines in the UI — no markdown/WYSIWYG
+  category      String // free-text tag, e.g. "Station News" | "Announcements" | "Business" — admin-editable
+  coverImageUrl String?
+  published     Boolean   @default(false)
+  publishedAt   DateTime? // also gates public visibility, alongside `published`
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+model PodcastEpisode {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  title         String
+  summary       String
+  audioUrl      String? // Blob-uploaded audio file or a pasted external URL; null = "coming soon"
+  coverImageUrl String?
+  category      String
+  durationMin   Int?
+  published     Boolean   @default(false)
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+enum Weekday {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+model ScheduleSlot {
+  id        String   @id @default(cuid())
+  day       Weekday
+  startTime String // "HH:MM", 24h
+  endTime   String // "HH:MM", 24h
+  show      String
+  host      String
+  order     Int      @default(0) // manual ascending order within a day
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([day, order])
+}
+
+model FoundationCause {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Fixed-id singleton row (id is always SETTINGS_ID, see lib/settings.ts) holding
+// every operational value that used to be hardcoded/TODO in lib/data.ts. Brand
+// identity (name, tagline copy, description) stays a compile-time constant in
+// lib/constants.ts instead — the brand mark/name are not admin-editable content.
+model SiteSettings {
+  id                    String   @id
+  liveStreamUrl         String
+  breakingNewsSource    String
+  breakingNewsHeadlines String[]
+  youtube               String
+  youtubeChannelId      String
+  instagram             String
+  x                     String
+  facebook              String
+  contactEmail          String
+  advertiseEmail        String
+  contactPhone          String
+  whatsapp              String
+  address               String
+  foundationMission     String   @db.Text
+  foundationTagline     String
+  donateEnabled         Boolean  @default(false)
+  donateUrl             String?
+  // Single dismissible top-bar message. Empty/null hides the bar.
+  announcementText      String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
