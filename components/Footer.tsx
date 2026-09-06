@@ -54,7 +54,11 @@ export default async function Footer() {
       </div>
 
       <div className="border-t border-border px-5 py-5 text-center text-xs text-foreground/45">
-        © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+        © {new Date().getFullYear()} {SITE_NAME}. All rights reserved. Designed and built by{" "}
+        <a href="https://www.dev-sleektech.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+          Dev-Sleek Technologies
+        </a>
+        .
       </div>
     </footer>
   );

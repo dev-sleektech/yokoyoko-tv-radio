@@ -76,7 +76,7 @@ export default async function ContactPage() {
           </div>
         </div>
 
-        <ContactForm contactEmail={settings.contactEmail} />
+        <ContactForm />
       </div>
     </div>
   );
