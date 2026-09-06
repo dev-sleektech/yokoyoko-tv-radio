@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { getSiteSettings } from "@/lib/settings";
 import { SITE_SHORT_NAME } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Advertise With Us",
   description: "Reach thousands of listeners and viewers with YokoYoko TV & Radio.",
-};
+  path: "/advertise",
+});
 
 const packages = [
   {

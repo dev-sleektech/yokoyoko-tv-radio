@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { getSiteSettings } from "@/lib/settings";
 import SocialLinks from "@/components/SocialLinks";
 import ContactForm from "@/components/ContactForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact Us",
   description: "Get in touch with YokoYoko TV & Radio.",
-};
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const settings = await getSiteSettings();

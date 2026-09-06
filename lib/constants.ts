@@ -11,3 +11,6 @@ export const SITE_DESCRIPTION =
 export const FOUNDATION_NAME = "YokoYoko TV Foundation";
 
 export const SETTINGS_ID = "singleton";
+
+// Canonical origin, used for metadataBase, sitemap.xml, robots.txt, and JSON-LD.
+export const SITE_URL = "https://www.yokoyoko.tv";

@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { WEEKDAYS, WEEKDAY_LABELS } from "@/lib/weekday";
 import { AdPlacement } from "@/lib/generated/prisma/client";
 import AdSlot from "@/components/AdSlot";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Program Schedule",
   description: "See what's on air throughout the week.",
-};
+  path: "/schedule",
+});
 
 export default async function SchedulePage() {
   const slots = await prisma.scheduleSlot.findMany({ orderBy: [{ day: "asc" }, { order: "asc" }] });

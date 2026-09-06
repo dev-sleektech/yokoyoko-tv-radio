@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { AdPlacement } from "@/lib/generated/prisma/client";
 import AdSlot from "@/components/AdSlot";
 import { formatDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +15,15 @@ type Params = Promise<{ slug: string }>;
 export async function generateMetadata({ params }: { params: Params }) {
   const { slug } = await params;
   const post = await prisma.newsPost.findUnique({ where: { slug } });
-  return { title: post ? post.title : "News" };
+  if (!post) return { title: "News" };
+  return pageMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/news/${post.slug}`,
+    image: post.coverImageUrl ?? undefined,
+    type: "article",
+    publishedTime: post.publishedAt?.toISOString(),
+  });
 }
 
 export default async function NewsPostPage({ params }: { params: Params }) {
@@ -24,8 +34,20 @@ export default async function NewsPostPage({ params }: { params: Params }) {
 
   const paragraphs = post.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt?.toISOString(),
+    dateModified: post.updatedAt.toISOString(),
+    ...(post.coverImageUrl && { image: [post.coverImageUrl] }),
+    mainEntityOfPage: `${SITE_URL}/news/${post.slug}`,
+  };
+
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Link href="/news" className="text-sm font-semibold text-brand hover:underline">
         ← Back to News
       </Link>

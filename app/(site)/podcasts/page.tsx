@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Fragment } from "react";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { AdPlacement } from "@/lib/generated/prisma/client";
 import AdSlot from "@/components/AdSlot";
 import { formatDate, formatDuration } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Podcast Episodes",
   description: "Catch up on past episodes from YokoYoko TV & Radio.",
-};
+  path: "/podcasts",
+});
 
 export default async function PodcastsPage() {
   const episodes = await prisma.podcastEpisode.findMany({

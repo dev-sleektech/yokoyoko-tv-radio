@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/settings";
 import { FOUNDATION_NAME } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  return { title: FOUNDATION_NAME, description: settings.foundationMission };
+  return pageMetadata({ title: FOUNDATION_NAME, description: settings.foundationMission, path: "/foundation" });
 }
 
 export default async function FoundationPage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/constants";
 
@@ -16,6 +16,21 @@ export default function RadioPlayer({
   const [loading, setLoading] = useState(false);
   const [volume, setVolume] = useState(0.8);
   const [error, setError] = useState(false);
+  // iOS Safari silently ignores HTMLMediaElement.volume (only the hardware
+  // buttons control it there); showing a slider that visibly does nothing is
+  // worse than not showing one, so this is feature-detected, not guessed
+  // from screen size.
+  const [volumeSupported, setVolumeSupported] = useState(true);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const probe = audio.volume === 0.8 ? 0.79 : 0.8;
+    audio.volume = probe;
+    setVolumeSupported(audio.volume === probe);
+    audio.volume = volume;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const toggle = async () => {
     const audio = audioRef.current;
@@ -95,22 +110,26 @@ export default function RadioPlayer({
           )}
         </motion.button>
 
-        <div className="flex flex-1 items-center gap-2">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-foreground/45">
-            <path d="M11 5 6 9H2v6h4l5 4V5Z" />
-            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-          </svg>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.01}
-            value={volume}
-            onChange={(e) => onVolumeChange(Number(e.target.value))}
-            className="h-1 flex-1 accent-brand"
-            aria-label="Volume"
-          />
-        </div>
+        {volumeSupported ? (
+          <div className="flex flex-1 items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-foreground/45">
+              <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            </svg>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.01}
+              value={volume}
+              onChange={(e) => onVolumeChange(Number(e.target.value))}
+              className="h-1 flex-1 accent-brand"
+              aria-label="Volume"
+            />
+          </div>
+        ) : (
+          <p className="flex-1 text-xs text-foreground/45">Use your device&apos;s volume buttons to adjust.</p>
+        )}
       </div>
 
       {error && (
