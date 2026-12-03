@@ -1,5 +1,6 @@
 "use server";
 
+import { safeUrl } from "@/lib/safe-url";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -16,7 +17,7 @@ export async function saveFoundationSettings(formData: FormData) {
       foundationMission: str("foundationMission"),
       foundationTagline: str("foundationTagline"),
       donateEnabled: formData.get("donateEnabled") === "on",
-      donateUrl: str("donateUrl") || null,
+      donateUrl: safeUrl(str("donateUrl"), "donateUrl") || null,
     },
     create: {
       id: SETTINGS_ID,
@@ -37,7 +38,7 @@ export async function saveFoundationSettings(formData: FormData) {
       foundationMission: str("foundationMission"),
       foundationTagline: str("foundationTagline"),
       donateEnabled: formData.get("donateEnabled") === "on",
-      donateUrl: str("donateUrl") || null,
+      donateUrl: safeUrl(str("donateUrl"), "donateUrl") || null,
     },
   });
 

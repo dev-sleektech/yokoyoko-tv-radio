@@ -1,5 +1,6 @@
 "use server";
 
+import { safeUrl } from "@/lib/safe-url";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -10,8 +11,8 @@ function readAdvertForm(formData: FormData) {
   const str = (k: string) => String(formData.get(k) ?? "").trim();
   return {
     advertiser: str("advertiser"),
-    imageUrl: str("imageUrl"),
-    linkUrl: str("linkUrl"),
+    imageUrl: safeUrl(str("imageUrl"), "imageUrl"),
+    linkUrl: safeUrl(str("linkUrl"), "linkUrl"),
     placement: str("placement") as AdPlacement,
     startDate: new Date(str("startDate")),
     endDate: new Date(str("endDate")),

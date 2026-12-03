@@ -22,7 +22,20 @@
       "binding": "NEXT_TAG_CACHE_D1",
       "database_name": "yokoyoko-tag-cache",
       "database_id": "3c1c2b43-5fe7-4d3d-9f1e-8a0bc2f806ed"
+    },
+    {
+      // Login lockout counters only (security-db/*.sql). Not site content.
+      "binding": "SECURITY_DB",
+      "database_name": "yokoyoko-security",
+      "database_id": "c7d0fd8e-64f1-4854-a9f3-dcf1524ebc9c"
     }
+  ],
+  // Per-IP request limits (Workers Rate Limiting; period must be 10 or 60 s).
+  "ratelimits": [
+    { "name": "LOGIN_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "CONTACT_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } },
+    { "name": "PUBLIC_API_LIMITER", "namespace_id": "1003", "simple": { "limit": 30, "period": 60 } },
+    { "name": "AD_CLICK_LIMITER", "namespace_id": "1004", "simple": { "limit": 3, "period": 60 } }
   ],
   "routes": [
     { "pattern": "www.yokoyoko.tv", "custom_domain": true },

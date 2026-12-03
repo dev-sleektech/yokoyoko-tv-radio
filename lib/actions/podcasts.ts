@@ -1,5 +1,6 @@
 "use server";
 
+import { safeUrl } from "@/lib/safe-url";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -16,8 +17,8 @@ function readPodcastForm(formData: FormData) {
     title: str("title"),
     summary: str("summary"),
     category: str("category"),
-    audioUrl: str("audioUrl") || null,
-    coverImageUrl: str("coverImageUrl") || null,
+    audioUrl: safeUrl(str("audioUrl"), "audioUrl") || null,
+    coverImageUrl: safeUrl(str("coverImageUrl"), "coverImageUrl") || null,
     durationMin: durationRaw ? Number(durationRaw) : null,
     published: formData.get("published") === "on",
     publishedAt: publishedAtRaw ? new Date(publishedAtRaw) : null,

@@ -1,5 +1,6 @@
 "use server";
 
+import { safeUrl } from "@/lib/safe-url";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -17,7 +18,7 @@ function readNewsForm(formData: FormData) {
     excerpt: str("excerpt"),
     body: str("body"),
     category: str("category"),
-    coverImageUrl: str("coverImageUrl") || null,
+    coverImageUrl: safeUrl(str("coverImageUrl"), "coverImageUrl") || null,
     published: formData.get("published") === "on",
     publishedAt: publishedAtRaw ? new Date(publishedAtRaw) : null,
   };

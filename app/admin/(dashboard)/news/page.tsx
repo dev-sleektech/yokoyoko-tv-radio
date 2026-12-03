@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-guard";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
@@ -6,6 +7,7 @@ import { formatDate } from "@/lib/format";
 import { deleteNewsPost } from "@/lib/actions/news";
 
 export default async function NewsAdminPage() {
+  await requireAdmin(); // per-page check, independent of middleware and layout
   const posts = await prisma.newsPost.findMany({ orderBy: { createdAt: "desc" } });
 
   return (

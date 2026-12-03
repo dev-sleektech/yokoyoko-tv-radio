@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-guard";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
@@ -6,6 +7,7 @@ import { formatDate, formatUsd } from "@/lib/format";
 import { deleteDonation } from "@/lib/actions/donations";
 
 export default async function DonationsPage() {
+  await requireAdmin(); // per-page check, independent of middleware and layout
   const [donations, total] = await Promise.all([
     prisma.donation.findMany({ orderBy: { donatedAt: "desc" } }),
     prisma.donation.aggregate({ _sum: { amountCents: true }, _count: true }),

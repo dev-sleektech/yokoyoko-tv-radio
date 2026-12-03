@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-guard";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
@@ -5,6 +6,7 @@ import { ADMIN_SECTIONS } from "@/components/admin/nav-config";
 import { formatDate, formatUsd } from "@/lib/format";
 
 export default async function AdminDashboardPage() {
+  await requireAdmin(); // per-page check, independent of middleware and layout
   const [activeAdverts, publishedNews, publishedPodcasts, scheduleSlots, causes, donationTotal, recentDonations] =
     await Promise.all([
       prisma.advert.count({ where: { active: true } }),

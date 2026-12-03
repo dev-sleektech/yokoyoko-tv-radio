@@ -46,3 +46,12 @@ export function pageMetadata({
     },
   };
 }
+
+/**
+ * Serialises JSON-LD for a <script> tag. JSON.stringify leaves "<" alone, so a
+ * news title containing "</script><script>..." would close the tag and run
+ * as code; escaping "<" as \u003c keeps it valid JSON and inert HTML.
+ */
+export function jsonLdHtml(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\u003c");
+}

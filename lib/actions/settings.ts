@@ -1,5 +1,6 @@
 "use server";
 
+import { safeUrl } from "@/lib/safe-url";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-guard";
@@ -14,14 +15,14 @@ export async function saveGeneralSettings(formData: FormData) {
     .filter(Boolean);
 
   const fields = {
-    liveStreamUrl: str("liveStreamUrl"),
+    liveStreamUrl: safeUrl(str("liveStreamUrl"), "liveStreamUrl"),
     breakingNewsSource: str("breakingNewsSource"),
     breakingNewsHeadlines: headlines,
-    youtube: str("youtube"),
+    youtube: safeUrl(str("youtube"), "youtube"),
     youtubeChannelId: str("youtubeChannelId"),
-    instagram: str("instagram"),
-    x: str("x"),
-    facebook: str("facebook"),
+    instagram: safeUrl(str("instagram"), "instagram"),
+    x: safeUrl(str("x"), "x"),
+    facebook: safeUrl(str("facebook"), "facebook"),
     contactEmail: str("contactEmail"),
     advertiseEmail: str("advertiseEmail"),
     donationsEmail: str("donationsEmail"),

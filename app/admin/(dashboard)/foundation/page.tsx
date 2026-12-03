@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-guard";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/settings";
@@ -7,6 +8,7 @@ import FoundationSettingsForm from "@/components/admin/FoundationSettingsForm";
 import { deleteFoundationCause } from "@/lib/actions/foundation";
 
 export default async function FoundationAdminPage() {
+  await requireAdmin(); // per-page check, independent of middleware and layout
   const [settings, causes] = await Promise.all([
     getSiteSettings(),
     prisma.foundationCause.findMany({ orderBy: { order: "asc" } }),

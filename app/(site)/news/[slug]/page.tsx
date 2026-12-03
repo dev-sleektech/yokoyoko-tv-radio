@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { AdPlacement } from "@/lib/generated/prisma/client";
 import AdSlot from "@/components/AdSlot";
 import { formatDate } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, jsonLdHtml } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +47,7 @@ export default async function NewsPostPage({ params }: { params: Params }) {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <Link href="/news" className="text-sm font-semibold text-brand hover:underline">
         ← Back to News
       </Link>

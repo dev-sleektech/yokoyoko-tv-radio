@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-guard";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
@@ -6,6 +7,7 @@ import { WEEKDAYS, WEEKDAY_LABELS } from "@/lib/weekday";
 import { deleteScheduleSlot } from "@/lib/actions/schedule";
 
 export default async function ScheduleAdminPage() {
+  await requireAdmin(); // per-page check, independent of middleware and layout
   const slots = await prisma.scheduleSlot.findMany({ orderBy: [{ day: "asc" }, { order: "asc" }] });
   const byDay = Object.groupBy(slots, (slot) => slot.day);
 

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-guard";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
@@ -6,6 +7,7 @@ import { formatDate, formatDuration } from "@/lib/format";
 import { deletePodcastEpisode } from "@/lib/actions/podcasts";
 
 export default async function PodcastsAdminPage() {
+  await requireAdmin(); // per-page check, independent of middleware and layout
   const episodes = await prisma.podcastEpisode.findMany({ orderBy: { createdAt: "desc" } });
 
   return (

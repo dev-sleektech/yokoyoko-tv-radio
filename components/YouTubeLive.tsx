@@ -55,7 +55,8 @@ export default function YouTubeLive({
 
         {status.state === "live" && (
           <iframe
-            src={`https://www.youtube.com/embed/${status.videoId}?autoplay=1`}
+            // Privacy-enhanced embed: YouTube sets no tracking cookies on page load.
+            src={`https://www.youtube-nocookie.com/embed/${status.videoId}?autoplay=1`}
             title={`${siteName}: Live on YouTube`}
             className="h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

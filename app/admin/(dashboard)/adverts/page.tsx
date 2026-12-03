@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin-guard";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -14,6 +15,7 @@ const PLACEMENT_LABELS: Record<string, string> = {
 };
 
 export default async function AdvertsPage() {
+  await requireAdmin(); // per-page check, independent of middleware and layout
   const adverts = await prisma.advert.findMany({ orderBy: { createdAt: "desc" } });
 
   return (
