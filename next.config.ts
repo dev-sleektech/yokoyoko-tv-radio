@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
     // pasted an external URL instead of uploading.
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
+  turbopack: {
+    resolveAlias: {
+      // @vercel/blob pulls in the full `undici` HTTP client on the server, and
+      // undici compiles WebAssembly at runtime, which Cloudflare Workers forbid
+      // ("Wasm code generation disallowed by embedder"). The package ships its
+      // own fetch-based shim for exactly this; nothing else here imports undici.
+      undici: "./node_modules/@vercel/blob/dist/undici-browser.js",
+    },
+  },
 };
 
 export default nextConfig;

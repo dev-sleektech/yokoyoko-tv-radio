@@ -47,3 +47,9 @@ dev.log*
 
 # prisma generated client
 /lib/generated/prisma
+
+# cloudflare
+.open-next
+.wrangler
+.dev.vars*
+!.dev.vars.example

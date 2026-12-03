@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yokoyoko-tv-radio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "yokoyoko-tv-radio" }
+  ],
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV", "id": "1c812e1003314a94a9d2a8eb693e364f" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "yokoyoko-tag-cache",
+      "database_id": "3c1c2b43-5fe7-4d3d-9f1e-8a0bc2f806ed"
+    }
+  ],
+  "placement": { "mode": "smart" },
+  "observability": { "enabled": true }
+}
