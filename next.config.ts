@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
     // pasted an external URL instead of uploading.
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
+  // The bare domain always sends visitors to the canonical www host (SITE_URL),
+  // as Vercel's domain settings used to do before the move to Cloudflare.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "yokoyoko.tv" }],
+        destination: "https://www.yokoyoko.tv/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     resolveAlias: {
       // @vercel/blob pulls in the full `undici` HTTP client on the server, and

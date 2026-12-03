@@ -24,6 +24,10 @@
       "database_id": "3c1c2b43-5fe7-4d3d-9f1e-8a0bc2f806ed"
     }
   ],
+  "routes": [
+    { "pattern": "www.yokoyoko.tv", "custom_domain": true },
+    { "pattern": "yokoyoko.tv", "custom_domain": true }
+  ],
   "placement": { "mode": "smart" },
   "observability": { "enabled": true }
 }
