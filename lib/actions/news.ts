@@ -38,6 +38,7 @@ export async function createNewsPost(_prevState: FormActionState, formData: Form
     return duplicateSlugError(error);
   }
   revalidatePath("/admin/news");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/news");
   redirect("/admin/news");
 }
@@ -54,6 +55,7 @@ export async function updateNewsPost(
     return duplicateSlugError(error);
   }
   revalidatePath("/admin/news");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/news");
   redirect("/admin/news");
 }
@@ -62,5 +64,6 @@ export async function deleteNewsPost(id: string) {
   await requireAdmin();
   await prisma.newsPost.delete({ where: { id } });
   revalidatePath("/admin/news");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/news");
 }

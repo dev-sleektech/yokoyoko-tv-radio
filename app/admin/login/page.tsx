@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { flagBackdropStyle } from "@/lib/flag-backdrop";
+import { mapBackdropStyle } from "@/lib/map-backdrop";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-5" style={flagBackdropStyle}>
+    <div className="flex min-h-screen items-center justify-center bg-background px-5" style={mapBackdropStyle}>
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
           <Link href="/">

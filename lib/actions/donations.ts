@@ -22,6 +22,7 @@ export async function createDonation(formData: FormData) {
   await requireAdmin();
   await prisma.donation.create({ data: readDonationForm(formData) });
   revalidatePath("/admin/donations");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/admin");
   redirect("/admin/donations");
 }
@@ -30,6 +31,7 @@ export async function updateDonation(id: string, formData: FormData) {
   await requireAdmin();
   await prisma.donation.update({ where: { id }, data: readDonationForm(formData) });
   revalidatePath("/admin/donations");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/admin");
   redirect("/admin/donations");
 }
@@ -38,5 +40,6 @@ export async function deleteDonation(id: string) {
   await requireAdmin();
   await prisma.donation.delete({ where: { id } });
   revalidatePath("/admin/donations");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/admin");
 }

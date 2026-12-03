@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/settings";
-import { SITE_NAME, SITE_SHORT_NAME, SITE_DESCRIPTION } from "@/lib/constants";
+import { SITE_NAME, SITE_SHORT_NAME, SITE_DESCRIPTION, COMPANY_LEGAL_NAME } from "@/lib/constants";
 import SocialLinks from "@/components/SocialLinks";
 import StoreBadges from "@/components/StoreBadges";
 
@@ -54,7 +54,7 @@ export default async function Footer() {
       </div>
 
       <div className="border-t border-border px-5 py-5 text-center text-xs text-foreground/45">
-        © {new Date().getFullYear()} {SITE_NAME}. All rights reserved. Designed and built by{" "}
+        © {new Date().getFullYear()} {COMPANY_LEGAL_NAME}. All rights reserved. Designed and built by{" "}
         <a href="https://www.dev-sleektech.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
           Dev-Sleek Technologies
         </a>

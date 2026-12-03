@@ -8,6 +8,9 @@ import AdSlot from "@/components/AdSlot";
 import StoreBadges from "@/components/StoreBadges";
 import { formatDate, formatDuration } from "@/lib/format";
 import { SITE_SHORT_NAME } from "@/lib/constants";
+// Rebuilt at most every 10 minutes so advert flight dates (and today's
+// schedule on the homepage) take effect without anyone saving in the admin.
+export const revalidate = 600;
 
 export default async function Home() {
   const today = getCurrentWeekday();

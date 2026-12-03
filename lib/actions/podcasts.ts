@@ -42,6 +42,7 @@ export async function createPodcastEpisode(
     return duplicateSlugError(error);
   }
   revalidatePath("/admin/podcasts");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/podcasts");
   redirect("/admin/podcasts");
 }
@@ -58,6 +59,7 @@ export async function updatePodcastEpisode(
     return duplicateSlugError(error);
   }
   revalidatePath("/admin/podcasts");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/podcasts");
   redirect("/admin/podcasts");
 }
@@ -66,5 +68,6 @@ export async function deletePodcastEpisode(id: string) {
   await requireAdmin();
   await prisma.podcastEpisode.delete({ where: { id } });
   revalidatePath("/admin/podcasts");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/podcasts");
 }

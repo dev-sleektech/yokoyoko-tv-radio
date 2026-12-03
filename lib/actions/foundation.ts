@@ -42,6 +42,8 @@ export async function saveFoundationSettings(formData: FormData) {
   });
 
   revalidatePath("/admin/foundation");
+
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/foundation");
 }
 
@@ -58,6 +60,7 @@ export async function createFoundationCause(formData: FormData) {
   await requireAdmin();
   await prisma.foundationCause.create({ data: readCauseForm(formData) });
   revalidatePath("/admin/foundation");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/foundation");
   redirect("/admin/foundation");
 }
@@ -66,6 +69,7 @@ export async function updateFoundationCause(id: string, formData: FormData) {
   await requireAdmin();
   await prisma.foundationCause.update({ where: { id }, data: readCauseForm(formData) });
   revalidatePath("/admin/foundation");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/foundation");
   redirect("/admin/foundation");
 }
@@ -74,5 +78,6 @@ export async function deleteFoundationCause(id: string) {
   await requireAdmin();
   await prisma.foundationCause.delete({ where: { id } });
   revalidatePath("/admin/foundation");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   revalidatePath("/foundation");
 }

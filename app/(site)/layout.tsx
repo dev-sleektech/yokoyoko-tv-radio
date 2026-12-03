@@ -3,11 +3,11 @@ import Footer from "@/components/Footer";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BreakingNewsTicker from "@/components/BreakingNewsTicker";
-import { flagBackdropStyle } from "@/lib/flag-backdrop";
+import { mapBackdropStyle } from "@/lib/map-backdrop";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-full flex-col pb-9" style={flagBackdropStyle}>
+    <div className="flex min-h-full flex-col pb-9" style={mapBackdropStyle}>
       <AnnouncementBar />
       <Header />
       <main className="flex-1">{children}</main>

@@ -23,6 +23,7 @@ export async function createAdvert(formData: FormData) {
   await requireAdmin();
   await prisma.advert.create({ data: readAdvertForm(formData) });
   revalidatePath("/admin/adverts");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   redirect("/admin/adverts");
 }
 
@@ -30,6 +31,7 @@ export async function updateAdvert(id: string, formData: FormData) {
   await requireAdmin();
   await prisma.advert.update({ where: { id }, data: readAdvertForm(formData) });
   revalidatePath("/admin/adverts");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
   redirect("/admin/adverts");
 }
 
@@ -37,4 +39,5 @@ export async function deleteAdvert(id: string) {
   await requireAdmin();
   await prisma.advert.delete({ where: { id } });
   revalidatePath("/admin/adverts");
+  revalidatePath("/", "layout"); // public pages are cached; refresh them all
 }

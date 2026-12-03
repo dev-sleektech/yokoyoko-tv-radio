@@ -3,6 +3,9 @@ import { WEEKDAYS, WEEKDAY_LABELS } from "@/lib/weekday";
 import { AdPlacement } from "@/lib/generated/prisma/client";
 import AdSlot from "@/components/AdSlot";
 import { pageMetadata } from "@/lib/seo";
+// Rebuilt at most every 10 minutes so advert flight dates (and today's
+// schedule on the homepage) take effect without anyone saving in the admin.
+export const revalidate = 600;
 
 export const metadata = pageMetadata({
   title: "Program Schedule",
